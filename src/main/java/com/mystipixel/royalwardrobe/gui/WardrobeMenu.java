@@ -590,7 +590,7 @@ public final class WardrobeMenu {
                     String name = typed == null ? "" : cleanName(typed);
                     if (!name.isEmpty() && plugin.sessions().isLive(holder.owner(), data)) {
                         data.setName(setIndex, name);
-                        persist(holder, setIndex);
+                        persist(holder, false, setIndex);   // a name moves no items
                         named = true;
                     }
                     int page = holder.page();
@@ -851,8 +851,10 @@ public final class WardrobeMenu {
         }, PLAYER_SAVE_DELAY_TICKS);
     }
 
+    // a single piece moved between the wardrobe and the player's inventory: the table commits at once,
+    // so the player file must follow soon too, or a crash before autosave dupes or loses the piece
     private void persist(WardrobeHolder holder, int index) {
-        persist(holder, false, index);
+        persist(holder, true, index);
     }
 
     private ItemStack item(String itemPath, String lorePath, Map<String, String> ph) {
