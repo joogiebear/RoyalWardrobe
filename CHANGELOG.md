@@ -1,3 +1,18 @@
+## 2026.50.0 - 2026-12-10
+
+### Features
+- let several servers share one MySQL wardrobe database (`d2f2835`)
+
+### Fixes
+- save the player file soon after a single wardrobe piece moves (#19) (`83b6344`)
+- change nothing on reload when a config file has a YAML error (#18) (`8382c6b`)
+- parse wardrobe menu items once per reload instead of on every click (`f20246a`)
+- build head:<name> menu items from a name-only profile (`63fafa3`)
+- never leave a player claimed after they left or a release failed (`d20bbab`)
+
+### Documentation
+- say each server needs its own database for now (`e599794`)
+
 ## 2026.41.1 - 2026-10-11
 
 ### Fixes
