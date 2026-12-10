@@ -31,4 +31,18 @@ public final class BundledYaml {
         }
         return loaded;
     }
+
+    /** The parse error in this YAML file, or null if it reads (or doesn't exist yet). */
+    public static String error(File file) {
+        if (!file.isFile()) {
+            return null;
+        }
+        try {
+            new YamlConfiguration().load(file);
+            return null;
+        } catch (org.bukkit.configuration.InvalidConfigurationException | IOException e) {
+            String message = e.getMessage();
+            return message == null ? e.getClass().getSimpleName() : message.strip();
+        }
+    }
 }

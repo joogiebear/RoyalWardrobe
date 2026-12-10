@@ -33,6 +33,22 @@ public final class WardrobeCommand implements CommandExecutor, TabCompleter {
                 plugin.messages().sendPlain(sender, "command.reload-no-permission", Map.of());
                 return true;
             }
+            // a typo would swap in defaults (a different scope placeholder, fewer pages), so check every
+            // file first and change nothing if one doesn't parse
+            java.util.List<String> broken = new java.util.ArrayList<>();
+            for (String name : java.util.List.of("config.yml", "messages.yml", "gui/wardrobe.yml")) {
+                String error = com.mystipixel.royalwardrobe.util.BundledYaml.error(
+                        new java.io.File(plugin.getDataFolder(), name));
+                if (error != null) {
+                    broken.add(name);
+                    plugin.getLogger().severe(name + " has an error, so nothing was reloaded: " + error);
+                }
+            }
+            if (!broken.isEmpty()) {
+                plugin.messages().sendPlain(sender, "command.reload-failed",
+                        Map.of("files", String.join(", ", broken)));
+                return true;
+            }
             // close open wardrobes first: a menu laid out for the old shape would index slots that no longer exist
             plugin.sessions().invalidateAll();
             plugin.reloadConfig();
