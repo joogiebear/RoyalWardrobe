@@ -53,7 +53,7 @@ command:
   reload-no-permission: "&cYou don't have permission to do that."
   reloaded: "&aRoyalWardrobe config, messages, menu and scope reloaded. &7Storage settings apply on restart."
   # {files}: the files with a YAML error; the console shows the line
-  reload-failed: "&c{files} has an error, so nothing was reloaded and the current settings stay. See the console."
+  reload-failed: "&c{files} could not be read, so nothing was reloaded and the current settings stay. See the console."
   players-only: "&cOnly players can open the wardrobe."
   usage-equip: "&cUsage: /{label} equip <number> &7— see /{label} list"
 
